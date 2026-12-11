@@ -145,3 +145,5 @@ Json entregue
 ```
 
 ![Jogos gratis](image-1.png)
+
+Clicar em *Resgatar* e *Ver no GamePower* te leva aos respectivos sites.
