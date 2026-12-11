@@ -1,40 +1,47 @@
 # GameNews - Felipe Ortiz Muniz de Melo - 843689
 
-Aplicativo Android (Kotlin) de demonstração que exibe uma lista de notícias sobre jogos, permite marcar favoritos e ver o detalhe de cada notícia. Os dados são mockados localmente (sem backend).
+Aplicativo Android (Kotlin + Jetpack Compose) que exibe uma lista de notícias sobre jogos, permite marcar favoritos, ver os favoritos e o detalhe de cada notícia. As notícias ficam em `app/src/main/assets/news.json`. A tela **Jogos grátis** busca as ofertas ativas na API pública da GamerPower (`GET https://www.gamerpower.com/api/giveaways`, sem chave).
 
 ## Stack
 
-- Kotlin
-- Android Views + ViewBinding (`buildFeatures.viewBinding = true` em `app/build.gradle.kts`) — não usa DataBinding nem `findViewById`
-- AndroidX (AppCompat, Fragment, RecyclerView, Material Components)
-- Gradle 8.9 (via wrapper, `gradlew`/`gradlew.bat`)
-- compileSdk / targetSdk 35, minSdk 24
+- Kotlin + Jetpack Compose (Material 3), sem layouts XML
+- Navigation 3 em uma única `Activity` (`MainActivity`)
+- `ViewModel` + `StateFlow` (estados `Loading`, `Error`, `Success` e lista vazia)
+- Coroutines (`Dispatchers.IO`) para ler o JSON local e chamar a API (`HttpURLConnection`)
+- `kotlinx.serialization` para desserializar notícias, ofertas da API e as chaves de navegação
+- Coil para carregar as imagens das ofertas
+- AGP 9.2, Kotlin 2.3, Gradle 9.6 (via wrapper), compileSdk / targetSdk 37, minSdk 24
 
 ## Estrutura principal
 
 ```
-app/src/main/java/com/example/gamenews/
-├── model/Noticia.kt                 # data class da notícia (inclui imagemResId -> drawable local)
-├── data/
-│   ├── NoticiasMock.kt              # lista mockada de notícias (8 itens)
-│   └── FavoritosRepository.kt       # guarda ids de notícias favoritas em memória
-└── ui/
-    ├── MainActivity.kt              # Activity principal, hospeda o fragment da lista
-    ├── ListaNoticiasFragment.kt     # Fragment com RecyclerView da lista de notícias
-    ├── NoticiaAdapter.kt            # Adapter do RecyclerView
-    ├── DetalheNoticiaActivity.kt    # Tela de detalhe de uma notícia
-    └── componentes/FavoritoComponente.kt  # botão de favoritar reutilizável
+app/src/main/
+├── assets/news.json                     # notícias em JSON (8 itens)
+└── java/com/example/gamenews/
+    ├── MainActivity.kt                  # única Activity, chama setContent
+    ├── model/News.kt                    # data class @Serializable (author e image opcionais)
+    ├── model/Giveaway.kt                # oferta da API (campos opcionais, "N/A" vira null)
+    ├── data/NewsRepository.kt           # lê e desserializa o JSON em Dispatchers.IO
+    ├── data/GiveawayRepository.kt       # GET na API GamerPower em Dispatchers.IO
+    └── ui/
+        ├── GameNewsApp.kt               # chaves de navegação + NavDisplay (Navigation 3)
+        ├── UiState.kt                   # Loading / Error / Success compartilhado
+        ├── NewsViewModel.kt             # estado das notícias e favoritos
+        ├── GiveawayViewModel.kt         # estado dos jogos grátis
+        ├── theme/Theme.kt
+        ├── components/                  # lista (LazyColumn), card, imagem, favorito, estados
+        └── screens/                     # NewsListScreen, FavoritesScreen, NewsDetailScreen, GiveawaysScreen
 ```
 
-As imagens de capa das notícias 6, 7 e 8 (coletadas do blog da Instant Gaming) ficam em `app/src/main/res/drawable/` como arquivos locais (`noticia_zombie_games.jpg`, `noticia_mythology_games.jpg`, `noticia_october_games.jpg`), referenciados via `R.drawable.*` — o app funciona 100% offline, sem permissão de internet.
+As imagens de capa das notícias 6, 7 e 8 (coletadas do blog da Instant Gaming) ficam em `app/src/main/res/drawable/` (`news_zombie_games.jpg`, `news_mythology_games.jpg`, `news_october_games.jpg`) — as notícias funcionam offline; só a tela de jogos grátis precisa de internet. O app não usa chaves de API nem escreve logs.
 
 ## Pré-requisitos
 
-- Android Studio (recomendado: a versão mais recente estável) **ou** apenas o JDK 17 + Gradle wrapper para build via linha de comando.
-- JDK 17 configurado (`JAVA_HOME`).
+- Android Studio (recomendado: a versão mais recente estável) **ou** apenas o JDK 17+ + Gradle wrapper para build via linha de comando.
+- JDK 17+ configurado (`JAVA_HOME`).
 - Um emulador Android (API 24+) ou um dispositivo físico com depuração USB habilitada.
 
-Não é necessária conexão com a internet para rodar o app (as imagens são locais); a internet só é usada na primeira vez para o Gradle baixar as dependências.
+A internet é usada pelo Gradle para baixar as dependências e pelo app na tela de jogos grátis.
 
 ## Como testar pelo Android Studio (mais simples)
 
@@ -75,12 +82,10 @@ gradlew.bat compileDebugKotlin
 
 ## Roteiro de teste manual (fluxo esperado)
 
-1. **Lista de notícias**: ao abrir o app, a tela inicial (`MainActivity` → `ListaNoticiasFragment`) mostra um `RecyclerView` com 8 notícias mockadas, cada card com categoria, título, resumo, data e imagem de capa.
-2. **Favoritar**: toque no ícone de estrela em qualquer card — ele alterna entre estrela vazia/preenchida (estado mantido em memória via `FavoritosRepository`, não persiste entre reaberturas do app).
-3. **Abrir detalhe**: toque em qualquer card (fora do botão de favorito) — abre `DetalheNoticiaActivity` com categoria, título, autor, data, imagem e o texto completo da notícia.
-4. **Voltar**: use o botão de voltar da toolbar ou o botão de voltar do sistema para retornar à lista; o estado de favorito deve ser mantido.
-5. **Notícias reais incluídas**: as notícias de id 6, 7 e 8 foram coletadas do blog da Instant Gaming (https://www.instant-gaming.com/en/blog/) como exemplo de conteúdo "real" misturado ao mock:
-   - "The best zombie games"
-   - "The Best Mythology Games"
-   - "The best games from October 2026"
-
+1. **Lista de notícias**: ao abrir o app, a tela inicial mostra um indicador de carregamento e depois uma `LazyColumn` com 8 notícias, cada card com categoria, título, resumo, data e imagem de capa. Se o JSON não puder ser lido, aparece uma mensagem de erro com botão **Tentar novamente**.
+2. **Favoritar**: toque na estrela de qualquer card — ela alterna entre vazia/preenchida (estado em memória no `NewsViewModel`, não persiste entre reaberturas do app).
+3. **Favoritos**: toque na estrela da barra superior para abrir a tela de favoritos. Sem favoritos, aparece uma mensagem de lista vazia.
+4. **Abrir detalhe**: toque em qualquer card — abre o detalhe com categoria, título, autor (ou "Autor não informado"), data, imagem e o texto completo.
+5. **Voltar**: use a seta da barra superior ou o voltar do sistema; o estado de favorito é mantido.
+6. **Jogos grátis**: toque no controle da barra superior. Aparece o carregamento e depois um card por oferta com imagem, tipo, valor original, plataformas, descrição, instruções, datas, quantidade de resgates, status e botões para resgatar ou abrir no GamerPower. Sem internet aparece a mensagem de erro com **Tentar novamente**.
+7. **Testes**: `gradlew.bat test` valida a desserialização do `news.json` e da resposta da API.

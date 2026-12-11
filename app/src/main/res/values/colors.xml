@@ -1,9 +1,9 @@
 <resources>
-    <color name="roxo_primario">#FF6200EE</color>
-    <color name="verde_destaque">#FF03DAC5</color>
-    <color name="cinza_fundo_imagem">#FFE0E0E0</color>
-    <color name="cinza_texto_secundario">#FF757575</color>
-    <color name="branco">#FFFFFFFF</color>
-    <color name="amarelo_favorito">#FFFFC107</color>
-    <color name="fundo_botao_favorito">#99000000</color>
+    <color name="primary_purple">#FF6200EE</color>
+    <color name="accent_teal">#FF03DAC5</color>
+    <color name="image_background_gray">#FFE0E0E0</color>
+    <color name="secondary_text_gray">#FF757575</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="favorite_yellow">#FFFFC107</color>
+    <color name="favorite_button_background">#99000000</color>
 </resources>

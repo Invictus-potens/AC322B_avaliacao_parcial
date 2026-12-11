@@ -1,0 +1,75 @@
+[
+  {
+    "id": 6,
+    "title": "The best zombie games (part 3)",
+    "summary": "Fechando a série, mais dez jogos que mostram toda a diversidade do gênero zumbi.",
+    "content": "Depois de duas listas dedicadas aos mortos-vivos, chegou a hora de pegar os bastões, espingardas e coquetéis molotov uma última vez. Para encerrar essa série, reunimos mais dez jogos que mostram toda a diversidade do gênero, da sobrevivência implacável à ação cooperativa, passando por estratégia, puro horror e até algumas reviravoltas bem originais.\n\nBack 4 Blood expande a fórmula de hordas de zumbis e cooperação para quatro jogadores com um sistema de mapas personalizável. Resident Evil 2 Remake e Resident Evil 4 Remake seguem entre as melhores portas de entrada para o survival horror moderno. Já They Are Billions traz o apocalipse zumbi para os fãs de estratégia, enquanto Dying Light: The Beast mistura parkour e combate brutal em um mundo infestado.",
+    "category": "Listas",
+    "publishedAt": "07/10/2026",
+    "author": "Enzo",
+    "image": "news_zombie_games"
+  },
+  {
+    "id": 7,
+    "title": "The Best Mythology Games",
+    "summary": "Uma seleção de jogos que exploram diferentes mitologias ao redor do mundo.",
+    "content": "Os jogos eletrônicos também recorrem à mitologia como fonte de inspiração para criar mundos ricos e interessantes, sem necessariamente buscar recriá-los fielmente. Alguns jogos realmente recontam mitos, enquanto outros os usam apenas como inspiração.\n\nComeçando pela mitologia grega, God of War III Remastered coloca Kratos para destruir o Monte Olimpo em busca de vingança, enquanto Hades oferece uma abordagem mais leve. Assassin's Creed Origins leva os jogadores ao Egito Antigo, e Raji: An Ancient Epic explora a mitologia hindu. Hellblade: Senua's Sacrifice mistura crenças celtas e nórdicas, e Black Myth: Wukong se destaca na mitologia chinesa.",
+    "category": "Listas",
+    "publishedAt": "05/10/2026",
+    "author": "Enzo",
+    "image": "news_mythology_games"
+  },
+  {
+    "id": 8,
+    "title": "The best games from October 2026 (Part 3)",
+    "summary": "Terceira e última parte da seleção dos melhores lançamentos de outubro de 2026.",
+    "content": "Chegou a hora de apresentar a terceira e última parte da seleção dos melhores jogos de outubro de 2026, destacando os lançamentos mais interessantes entre os dias 20 e 31 do mês.\n\nFinal Fantasy Resonance revisita a estética dos primeiros jogos da saga com um RPG em pixel art. Call of Duty: Modern Warfare 4 leva a série a um conflito global com uma invasão em larga escala da Península Coreana. Já Phantom Blade Zero se destaca como um dos lançamentos mais aguardados, um RPG de ação inspirado em wuxia com combate veloz e visual cinematográfico feito em Unreal Engine 5.\n\nNa frente de DLCs, Farming Simulator 25 recebe a expansão Beans & Alpacas, ambientada em uma região inspirada na América do Sul.",
+    "category": "Lançamentos",
+    "publishedAt": "02/10/2026",
+    "author": "Enzo",
+    "image": "news_october_games"
+  },
+  {
+    "id": 1,
+    "title": "Novo RPG de mundo aberto ganha data de lançamento",
+    "summary": "Estúdio revela trailer inédito e confirma lançamento para o próximo ano.",
+    "content": "Durante uma transmissão ao vivo, o estúdio apresentou um novo trailer do aguardado RPG de mundo aberto. O jogo contará com mapa até três vezes maior que o do título anterior, sistema de clima dinâmico e escolhas que afetam o rumo da história.\n\nA pré-venda começa no mês que vem em todas as plataformas.",
+    "category": "Lançamentos",
+    "publishedAt": "09/10/2026",
+    "author": "Ana Souza"
+  },
+  {
+    "id": 2,
+    "title": "Final do campeonato mundial bate recorde de audiência",
+    "summary": "Mais de 5 milhões de espectadores simultâneos acompanharam a decisão.",
+    "content": "A grande final do campeonato mundial de e-sports foi decidida em uma série melhor de cinco partidas. A equipe campeã virou o confronto após perder os dois primeiros mapas.\n\nA organização já anunciou que a próxima edição será realizada na América do Sul.",
+    "category": "E-sports",
+    "publishedAt": "08/10/2026",
+    "author": "Carlos Lima"
+  },
+  {
+    "id": 3,
+    "title": "Atualização gratuita adiciona modo cooperativo",
+    "summary": "Jogadores poderão explorar a campanha com até quatro amigos.",
+    "content": "A nova atualização gratuita traz um modo cooperativo para até quatro jogadores, novas armas e melhorias de desempenho em todas as plataformas.\n\nO patch já está disponível para download.",
+    "category": "Atualizações",
+    "publishedAt": "07/10/2026"
+  },
+  {
+    "id": 4,
+    "title": "Indie brasileiro conquista prêmio internacional",
+    "summary": "Jogo de plataforma feito por equipe de cinco pessoas foi eleito o melhor indie do ano.",
+    "content": "Desenvolvido por um pequeno estúdio de São Paulo, o jogo de plataforma em pixel art venceu a categoria de melhor jogo independente em uma premiação internacional.\n\nA equipe planeja lançar uma versão para consoles ainda este ano.",
+    "category": "Indies",
+    "publishedAt": "05/10/2026",
+    "author": "Beatriz Rocha"
+  },
+  {
+    "id": 5,
+    "title": "Nova geração de consoles portáteis é anunciada",
+    "summary": "Fabricante promete tela maior e bateria com o dobro de duração.",
+    "content": "O novo console portátil terá tela de 8 polegadas, armazenamento expansível e bateria com autonomia de até 10 horas.\n\nO preço oficial ainda não foi divulgado.",
+    "category": "Hardware",
+    "publishedAt": "03/10/2026"
+  }
+]
