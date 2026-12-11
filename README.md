@@ -80,7 +80,7 @@ Para rodar os testes/checagens de compilação sem gerar o APK:
 gradlew.bat compileDebugKotlin
 ```
 
-## Roteiro de teste manual (fluxo esperado)
+## Validações que fiz
 
 1. **Lista de notícias**: ao abrir o app, a tela inicial mostra um indicador de carregamento e depois uma `LazyColumn` com 8 notícias, cada card com categoria, título, resumo, data e imagem de capa. Se o JSON não puder ser lido, aparece uma mensagem de erro com botão **Tentar novamente**.
 2. **Favoritar**: toque na estrela de qualquer card — ela alterna entre vazia/preenchida (estado em memória no `NewsViewModel`, não persiste entre reaberturas do app).
@@ -89,3 +89,59 @@ gradlew.bat compileDebugKotlin
 5. **Voltar**: use a seta da barra superior ou o voltar do sistema; o estado de favorito é mantido.
 6. **Jogos grátis**: toque no controle da barra superior. Aparece o carregamento e depois um card por oferta com imagem, tipo, valor original, plataformas, descrição, instruções, datas, quantidade de resgates, status e botões para resgatar ou abrir no GamerPower. Sem internet aparece a mensagem de erro com **Tentar novamente**.
 7. **Testes**: `gradlew.bat test` valida a desserialização do `news.json` e da resposta da API.
+
+
+Lista de jogos gratis é acessada por esse ícone.
+
+![Nova tela](image.png)
+
+## API de jogos gratis
+
+A api usada é uma api gratis, as requisições não nessecitam de nenhuma validação.
+Api usada - https://gamerpower.com/api/giveaways
+Metodo GET.
+
+Json entregue
+```
+[
+  {
+    "id": 1482,
+    "title": "Will Glow the Wisp (itchio) Giveaway",
+    "worth": "$2.99",
+    "thumbnail": "https://www.gamerpower.com/offers/1/626ffdf25e02f.jpg",
+    "image": "https://www.gamerpower.com/offers/1b/626ffdf25e02f.jpg",
+    "description": "Download Will Glow the Wisp for free on itch.io! Will Glow the Wisp is a minimalist platformer with lots of particles and bullets.",
+    "instructions": "1. Click the button \"Download or Claim\" before the offer expires.\r\n2. Login into your itch.io account to access the game.",
+    "open_giveaway_url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio",
+    "published_date": "2026-12-11 10:38:44",
+    "type": "Game",
+    "platforms": "PC, Itch.io, DRM-Free",
+    "end_date": "2027-01-05 23:59:59",
+    "users": 13210,
+    "status": "Active",
+    "gamerpower_url": "https://www.gamerpower.com/will-glow-the-wisp-itchio",
+    "open_giveaway": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio"
+  },
+  {
+    "id": 3882,
+    "title": "Dying Light: The Beast - Action Hero Essentials (Epic Games) Giveaway",
+    "worth": "$9.99",
+    "thumbnail": "https://www.gamerpower.com/offers/1/6b1b4562127e4.jpg",
+    "image": "https://www.gamerpower.com/offers/1b/6b1b4562127e4.jpg",
+    "description": "Score Dying Light: The Beast - Action Hero Essentials (DLC) for free via Epic Games Store. Please note the base game is required to enjoy this DLC content.",
+    "instructions": "1. Click the button to visit the giveaway page.\r\n2. Log in to your Epic Games Store account.\r\n3. Click the button to add the DLC to your library",
+    "open_giveaway_url": "https://www.gamerpower.com/open/dying-light-the-beast-action-hero-essentials-epic-games-giveaway",
+    "published_date": "2026-12-10 19:35:46",
+    "type": "DLC",
+    "platforms": "PC, Epic Games Store",
+    "end_date": "2026-12-12 23:59:00",
+    "users": 2790,
+    "status": "Active",
+    "gamerpower_url": "https://www.gamerpower.com/dying-light-the-beast-action-hero-essentials-epic-games-giveaway",
+    "open_giveaway": "https://www.gamerpower.com/open/dying-light-the-beast-action-hero-essentials-epic-games-giveaway"
+  }
+]
+
+```
+
+![Jogos gratis](image-1.png)
